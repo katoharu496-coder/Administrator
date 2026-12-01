@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WINN Control Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+        <div class="logo-placeholder">W</div>
+        <span class="subtitle">WINN CONTROL CENTER</span>
+        <h1>Đăng nhập</h1>
+        <p>Trung tâm quản trị hệ thống WINN.</p>
+
+        <label>Tên đăng nhập</label>
+        <input id="username" type="text" required autocomplete="username">
+
+        <label>Mật khẩu</label>
+        <input id="password" type="password" required autocomplete="current-password">
+
+        <button type="submit" class="primary-btn">Đăng nhập</button>
+        <div id="loginError"></div>
+    </form>
+</div>
+
+<div id="dashboard" class="hidden">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo-placeholder">W</div>
+            <div>
+                <strong>WINN</strong>
+                <small>CONTROL CENTER</small>
+            </div>
+        </div>
+
+        <div class="nav-label">HỆ THỐNG</div>
+        <button class="nav active" data-page="overview">▦ Tổng quan</button>
+        <button class="nav" data-page="accounts">♙ Tài khoản</button>
+
+        <div class="nav-label">SẢN PHẨM</div>
+        <button class="nav" data-page="products">◈ Quản lý sản phẩm</button>
+        <button class="nav" data-page="logs">≡ Nhật ký hoạt động</button>
+
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span>
+            Hệ thống quản trị
+            <button id="logoutBtn">Đăng xuất ↗</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">WINN / <span id="breadcrumb">Tổng quan</span></span>
+                <h1 id="pageTitle">Tổng quan hệ thống</h1>
+            </div>
+
+            <div class="user-info">
+                <div class="avatar">W</div>
+                <div>
+                    <strong id="adminName">Administrator</strong>
+                    <small>System administrator</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="page">
+
+            <div class="welcome-card">
+                <div>
+                    <span class="subtitle">SYSTEM OVERVIEW</span>
+                    <h2>Welcome to WINN.</h2>
+                    <p>Quản trị tập trung toàn bộ hệ sinh thái WINN.</p>
+                </div>
+                <div class="big-w">W</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Tổng tài khoản</span>
+                    <h2 id="totalUsers">—</h2>
+                    <small>Registered accounts</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Tài khoản hoạt động</span>
+                    <h2 id="activeUsers">—</h2>
+                    <small>Active accounts</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Sản phẩm</span>
+                    <h2>02</h2>
+                    <small>WINN Products</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Backend</span>
+                    <h2 id="apiStatus">Checking</h2>
+                    <small id="apiDescription">API connection</small>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <div>
+                    <span class="subtitle">QUICK ACCESS</span>
+                    <h2>Truy cập nhanh</h2>
+                </div>
+            </div>
+
+            <div class="product-grid">
+
+                <div class="product-card">
+                    <div class="product-icon">E/D</div>
+                    <div class="product-info">
+                        <h3>WINN E/D</h3>
+                        <p>Encode & Decode management.</p>
+                    </div>
+                    <button class="secondary-btn" data-product="ed">Quản lý →</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-icon purple">Aa</div>
+                    <div class="product-info">
+                        <h3>WINN Typography</h3>
+                        <p>Typography management.</p>
+                    </div>
+                    <button class="secondary-btn" data-product="typography">Quản lý →</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ACCOUNTS -->
+        <section id="accounts" class="page hidden">
+
+            <div class="section-title">
+                <div>
+                    <span class="subtitle">ACCESS CONTROL</span>
+                    <h2>Quản lý tài khoản</h2>
+                    <p>Quản lý người dùng và quyền truy cập.</p>
+                </div>
+
+                <button id="addAccountBtn" class="primary-btn">
+                    + Thêm tài khoản
+                </button>
+            </div>
+            <div class="table-card">
+                <div class="table-header">
+                    <strong>Danh sách tài khoản</strong>
+                    <button id="refreshAccounts" class="secondary-btn">↻ Làm mới</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>TÀI KHOẢN</th>
+                                <th>VAI TRÒ</th>
+                                <th>TRẠNG THÁI</th>
+                                <th>THAO TÁC</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accountsList">
+                            <tr><td colspan="4">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- PRODUCTS -->
+        <section id="products" class="page hidden">
+
+            <div class="section-title">
+                <div>
+                    <span class="subtitle">PRODUCT MANAGEMENT</span>
+                    <h2>Quản lý sản phẩm</h2>
+                    <p>Điều khiển các sản phẩm thuộc hệ sinh thái WINN.</p>
+                </div>
+            </div>
+
+            <div class="product-grid">
+
+                <div class="manage-card">
+                    <div class="product-icon">E/D</div>
+                    <h3>WINN E/D</h3>
+                    <p>Encode / Decode</p>
+                    <button class="primary-btn" data-product="ed">Cấu hình</button>
+                </div>
+
+                <div class="manage-card">
+                    <div class="product-icon purple">Aa</div>
+                    <h3>WINN Typography</h3>
+                    <p>Typography tools</p>
+                    <button class="primary-btn" data-product="typography">Cấu hình</button>
+                </div>
+
+            </div>
+
+            <div id="configPanel" class="table-card hidden">
+                <div class="table-header">
+                    <h3 id="configTitle">Cấu hình sản phẩm</h3>
+                    <button id="closeConfig" class="secondary-btn">Đóng</button>
+                </div>
+
+                <textarea id="configEditor" spellcheck="false"></textarea>
+
+                <div class="config-footer">
+                    <span id="configMessage"></span>
+                    <button id="saveConfig" class="primary-btn">Lưu cấu hình</button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- LOGS -->
+        <section id="logs" class="page hidden">
+
+            <div class="section-title">
+                <div>
+                    <span class="subtitle">AUDIT TRAIL</span>
+                    <h2>Nhật ký hoạt động</h2>
+                    <p>Lịch sử thao tác quản trị toàn hệ thống.</p>
+                </div>
+
+                <button id="refreshLogs" class="secondary-btn">↻ Làm mới</button>
+            </div>
+
+            <div class="table-card">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>THỜI GIAN</th>
+                                <th>NGƯỜI THỰC HIỆN</th>
+                                <th>HOẠT ĐỘNG</th>
+                                <th>CHI TIẾT</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsList">
+                            <tr><td colspan="4">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- ADD ACCOUNT MODAL -->
+<dialog id="accountDialog">
+    <form id="accountForm" class="modal-content">
+
+        <div class="modal-header">
+            <h2>Thêm tài khoản</h2>
+            <button type="button" id="closeModal">×</button>
+        </div>
+
+        <label>Tên hiển thị</label>
+        <input id="newDisplayName" required maxlength="60">
+
+        <label>Tên đăng nhập</label>
+        <input id="newUsername" required minlength="3" maxlength="40">
+
+        <label>Mật khẩu</label>
+        <input id="newPassword" type="password" required minlength="10" autocomplete="new-password">
+
+        <label>Vai trò</label>
+        <select id="newRole">
+            <option value="admin">Quản trị viên</option>
+            <option value="manager">Quản lý sản phẩm</option>
+            <option value="viewer">Chỉ xem</option>
+        </select>
+
+        <div class="modal-actions">
+            <button type="button" id="cancelModal" class="secondary-btn">Huỷ</button>
+            <button type="submit" class="primary-btn">Tạo tài khoản</button>
+        </div>
+
+    </form>
+</dialog>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
