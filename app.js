@@ -660,7 +660,31 @@
     // ==========================================
     // 14. INITIALIZATION
     // ==========================================
+        // ==========================================
+    // 13.5 PRODUCT NAVIGATION
+    // ==========================================
 
+    document.querySelectorAll("[data-product]").forEach(button => {
+        button.addEventListener("click", () => {
+
+            if (!isAuthenticated) {
+                forceLogout();
+                return;
+            }
+
+            const product = button.dataset.product;
+
+            if (product === "ed") {
+                window.location.href = "ed-config/index.html";
+                return;
+            }
+
+            if (product === "typography") {
+                toast("WINN Typography chưa được triển khai.");
+            }
+
+        });
+    });
     // Khóa Dashboard ngay khi khởi chạy
     showLogin();
 

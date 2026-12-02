@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f6f8">
+
+    <title>WINN E/D Configuration</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-blur blur-one"></div>
+    <div class="background-blur blur-two"></div>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="brand">
+                <div class="brand-logo">W</div>
+
+                <div class="brand-info">
+                    <h1>WINN</h1>
+                    <span>CONFIGURATION CENTER</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <span class="connection-status">
+                    <span class="status-dot"></span>
+                    Backend connected
+                </span>
+
+                <button id="backButton" class="button button-light">
+                    ← Control Center
+                </button>
+            </div>
+
+        </header>
+
+
+        <!-- PAGE TITLE -->
+        <section class="page-heading">
+
+            <div>
+                <div class="breadcrumb">
+                    WINN / E/D / Configuration
+                </div>
+
+                <h2>E/D Configuration</h2>
+
+                <p>
+                    Quản lý các thiết lập của WINN Encode / Decode.
+                </p>
+            </div>
+
+            <div class="version-badge">
+                CONFIGURATION <span>1.0.0</span>
+            </div>
+
+        </section>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+
+                <div class="sidebar-title">CẤU HÌNH</div>
+
+                <a href="#general" class="sidebar-item active">
+                    <span>◈</span>
+                    Tổng quan
+                </a>
+
+                <a href="#encoding" class="sidebar-item">
+                    <span>⌘</span>
+                    Mã hóa
+                </a>
+
+                <a href="#decoding" class="sidebar-item">
+                    <span>⌕</span>
+                    Giải mã
+                </a>
+
+                <a href="#interface" class="sidebar-item">
+                    <span>▧</span>
+                    Giao diện
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <div class="sidebar-title">HỆ THỐNG</div>
+
+                <a href="#storage" class="sidebar-item">
+                    <span>▤</span>
+                    Lưu trữ
+                </a>
+
+            </aside>
+
+
+            <!-- SETTINGS -->
+            <div class="settings-area">
+
+                <!-- GENERAL -->
+                <section class="settings-section" id="general">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Tổng quan</h3>
+                            <p>Thông tin và thiết lập chung của E/D.</p>
+                        </div>
+
+                        <span class="section-icon">◈</span>
+                    </div>
+
+                    <div class="settings-card">
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <strong>Tên hệ thống</strong>
+                                <p>Tên hiển thị của công cụ.</p>
+                            </div>
+
+                            <input
+                                type="text"
+                                id="systemName"
+                                value="WINN Encode / Decode"
+                                maxlength="60"
+                            >
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <strong>Phiên bản</strong>
+                                <p>Phiên bản cấu hình hiện tại.</p>
+                            </div>
+
+                            <span class="static-value">1.0.0</span>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <strong>Chế độ mặc định</strong>
+                                <p>Chế độ được chọn khi mở E/D.</p>
+                            </div>
+
+                            <select id="defaultMode">
+                                <option value="encode">Mã hóa</option>
+                                <option value="decode">Giải mã</option>
+                            </select>
+                        </div>
+
+                        <!-- CONSUMER ACCESS -->
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <strong>Cho phép truy cập Consumer</strong>
+                                <p>
+                                    Bật để cho phép người dùng truy cập
+                                    WINN E/D Consumer. Tắt để khóa trang
+                                    và API cấu hình công khai.
+                                </p>
+                            </div>
+
+                            <label class="switch">
+                                <input
+                                    type="checkbox"
+                                    id="consumerEnabled"
+                                    checked
+                                >
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ENCODING -->
+                <section class="settings-section" id="encoding">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Mã hóa</h3>
+                            <p>Thiết lập quy tắc xử lý dữ liệu đầu vào.</p>
+                        </div>
+
+                        <span class="section-icon">⌘</span>
+                    </div>
+
+                    <div class="settings-card">
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <strong>Chuyển thành chữ in hoa</strong>
+                                <p>Chuyển văn bản đầu vào thành chữ in hoa.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="uppercase">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <strong>Giữ khoảng trắng</strong>
+                                <p>Giữ nguyên khoảng trắng trong văn bản.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="preserveSpaces">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <strong>Hậu tố thanh hỏi</strong>
+                                <p>Ký hiệu hậu tố dùng trong hệ mã WINN.</p>
+                            </div>
+
+                            <input
+                                type="text"
+                                id="questionSuffix"
+                                maxlength="30"
+                                class="code-input"
+                            >
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DECODING -->
+                <section class="settings-section" id="decoding">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Giải mã</h3>
+                            <p>Thiết lập cách xử lý kết quả giải mã.</p>
+                        </div>
+
+                        <span class="section-icon">⌕</span>
+                    </div>
+
+                    <div class="settings-card">
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <strong>Tự động loại bỏ khoảng trắng thừa</strong>
+                                <p>Loại bỏ khoảng trắng ở đầu và cuối kết quả.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="trimOutput">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <strong>Định dạng kết quả</strong>
+                                <p>Kiểu hiển thị văn bản sau khi giải mã.</p>
+                            </div>
+
+                            <select id="outputFormat">
+                                <option value="original">Giữ nguyên</option>
+                                <option value="uppercase">Chữ in hoa</option>
+                                <option value="lowercase">Chữ thường</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- INTERFACE -->
+                <section class="settings-section" id="interface">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Giao diện</h3>
+                            <p>Tùy chỉnh trải nghiệm sử dụng.</p>
+                        </div>
+
+                        <span class="section-icon">▧</span>
+                    </div>
+
+                    <div class="settings-card">
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <strong>Tự động sao chép</strong>
+                                <p>Sao chép kết quả sau khi xử lý.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="autoCopy">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <strong>Hiệu ứng chuyển động</strong>
+                                <p>Bật hiệu ứng chuyển cảnh trong giao diện.</p>
+                            </div>
+
+                            <label class="switch">
+                                <input type="checkbox" id="animations">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- STORAGE -->
+                <section class="settings-section" id="storage">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Lưu trữ</h3>
+                            <p>Quản lý dữ liệu cấu hình trên hệ thống.</p>
+                        </div>
+
+                        <span class="section-icon">▤</span>
+                    </div>
+
+                    <div class="settings-card">
+
+                        <div class="storage-info">
+                            <div>
+                                <strong>Local Storage</strong>
+                                <p>Lưu trữ dữ liệu cục bộ trên trình duyệt.</p>
+                            </div>
+
+                            <span class="storage-badge">ACTIVE</span>
+                        </div>
+
+                        <div class="storage-info">
+                            <div>
+                                <strong>Cloudflare Worker</strong>
+                                <p>Xử lý API, xác thực và quản lý cấu hình.</p>
+                            </div>
+
+                            <span class="storage-badge">CONNECTED</span>
+                        </div>
+
+                        <div class="storage-info">
+                            <div>
+                                <strong>Cloudflare D1</strong>
+                                <p>Lưu trữ cấu hình E/D và dữ liệu hệ thống.</p>
+                            </div>
+
+                            <span class="storage-badge">CONNECTED</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SAVE BAR -->
+                <div class="save-bar">
+
+                    <div class="save-status">
+                        <span id="saveDot"></span>
+                        <span id="saveStatus">Đã lưu cấu hình</span>
+                    </div>
+
+                    <div class="save-actions">
+                        <button id="resetButton" class="button button-light">
+                            Khôi phục mặc định
+                        </button>
+
+                        <button id="saveButton" class="button button-primary">
+                            Lưu thay đổi
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span>WINN E/D Configuration</span>
+            <span>Powered by WINN</span>
+        </footer>
+
+    </div>
+
+
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

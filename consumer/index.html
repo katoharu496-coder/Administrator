@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+
+<html lang="vi"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1">     <meta name="theme-color" content="#ffffff">
+
+<title>WINN E/D System</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main>
+<div class="logo-area">
+    <img src="logo.png" alt="Logo WINN">
+</div>
+
+<h1 id="systemName">WINN E/D</h1>
+
+<p>Công cụ mã hóa và giải mã văn bản</p>
+
+<div id="maintenanceNotice" class="maintenance-notice" hidden>
+    <h2>Hệ thống đang bảo trì</h2>
+    <p id="maintenanceMessage">
+        WINN E/D hiện không khả dụng.
+    </p>
+</div>
+
+<div id="appContent">
+
+    <h3>Văn bản đầu vào</h3>
+
+    <textarea
+        id="input"
+        placeholder="Nhập văn bản cần mã hóa hoặc giải mã..."
+    ></textarea>
+
+    <div class="button-group">
+        <button id="encodeButton" class="primary">
+            Mã hóa
+        </button>
+
+        <button id="decodeButton" class="primary">
+            Giải mã
+        </button>
+    </div>
+
+    <h3>Kết quả</h3>
+
+    <textarea
+        id="output"
+        readonly
+        placeholder="Kết quả sẽ xuất hiện tại đây..."
+    ></textarea>
+
+    <div class="button-group">
+        <button id="copyButton" class="secondary">
+            Sao chép
+        </button>
+
+        <button id="clearButton" class="secondary">
+            Xóa nội dung
+        </button>
+    </div>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+</div>
+
+<div id="configStatus" class="config-status">
+    Đang tải cấu hình...
+</div>
+
+<hr>
+
+<footer>
+    <span id="footerName">WINN E/D</span>
+    <span>· WINN Fonts</span>
+</footer>
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
