@@ -2,7 +2,7 @@
 
 // ==========================================
 // WINN E/D CONSUMER
-// Version: 2.1.0
+// Version: 2.1.1
 // Cloudflare Workers + D1
 // ==========================================
 
@@ -129,6 +129,7 @@ function showApplication() {
 function lockConsumer(message) {
 
     consumerLocked = true;
+    configLoaded = false;
 
     hideApplication();
 
@@ -157,7 +158,9 @@ function lockConsumer(message) {
 
     document.title = "Truy cập bị khóa | WINN E/D";
 
-    console.warn("WINN E/D Consumer access disabled.");
+    console.warn(
+        "WINN E/D Consumer access disabled."
+    );
 }
 
 
@@ -174,7 +177,15 @@ async function loadConfiguration() {
             cache: "no-store"
         });
 
-        const result = await response.json();
+        let result;
+
+        try {
+            result = await response.json();
+        } catch {
+            throw new Error(
+                "Máy chủ trả về dữ liệu không hợp lệ."
+            );
+        }
 
         // CONSUMER LOCKED
 
@@ -194,12 +205,17 @@ async function loadConfiguration() {
         // OTHER SERVER ERRORS
 
         if (!response.ok) {
+
             throw new Error(
-                result.message || "Không thể tải cấu hình."
+                result.message ||
+                "Không thể tải cấu hình."
             );
         }
 
+        // VALIDATE RESPONSE
+
         if (!result.success || !result.config) {
+
             throw new Error(
                 "Dữ liệu cấu hình không hợp lệ."
             );
@@ -224,12 +240,12 @@ async function loadConfiguration() {
         };
 
         configLoaded = true;
-
         consumerLocked = false;
 
         applyConfiguration();
 
         if (configStatus) {
+
             configStatus.textContent =
                 "Đã kết nối và tải cấu hình hệ thống.";
         }
@@ -327,11 +343,16 @@ function applyConfiguration() {
 
     if (config.maintenanceMode) {
 
-        maintenanceNotice.hidden = false;
+        if (maintenanceNotice) {
+            maintenanceNotice.hidden = false;
+        }
 
-        maintenanceMessage.textContent =
-            config.maintenanceMessage ||
-            "WINN E/D hiện đang được bảo trì. Vui lòng quay lại sau.";
+        if (maintenanceMessage) {
+
+            maintenanceMessage.textContent =
+                config.maintenanceMessage ||
+                "WINN E/D hiện đang được bảo trì. Vui lòng quay lại sau.";
+        }
 
         hideApplication();
 
@@ -349,7 +370,6 @@ function applyConfiguration() {
         !config.decodeEnabled;
 
     copyButton.disabled = false;
-
     clearButton.disabled = false;
 }
 
@@ -702,14 +722,20 @@ function formatOutput(text) {
 function encode() {
 
     if (consumerLocked || !configLoaded) {
-        showStatus("Consumer hiện không khả dụng.");
+
+        showStatus(
+            "Consumer hiện không khả dụng."
+        );
+
         return;
     }
 
     if (!config.encodeEnabled) {
+
         showStatus(
             "Chức năng mã hóa hiện đang bị tắt."
         );
+
         return;
     }
 
@@ -759,14 +785,20 @@ function encode() {
 function decode() {
 
     if (consumerLocked || !configLoaded) {
-        showStatus("Consumer hiện không khả dụng.");
+
+        showStatus(
+            "Consumer hiện không khả dụng."
+        );
+
         return;
     }
 
     if (!config.decodeEnabled) {
+
         showStatus(
             "Chức năng giải mã hiện đang bị tắt."
         );
+
         return;
     }
 
@@ -894,7 +926,6 @@ function clearText() {
     }
 
     input.value = "";
-
     output.value = "";
 
     status.textContent = "";
@@ -973,46 +1004,8 @@ async function initialize() {
 }
 
 
+// ==========================================
+// 24. START APPLICATION
+// ==========================================
+
 initialize();
-// ==========================================
-// 24. PERIODIC ACCESS CHECK
-// ==========================================
-
-async function checkConsumerAccess() {
-    if (consumerLocked) return;
-
-    try {
-        const response = await fetch(
-            `${API_BASE}/public/consumer-access`,
-            {
-                method: "GET",
-                cache: "no-store"
-            }
-        );
-
-        if (!response.ok) {
-            throw new Error("Không thể kiểm tra quyền truy cập.");
-        }
-
-        const result = await response.json();
-
-        if (
-            !result.success ||
-            result.enabled !== true
-        ) {
-            lockConsumer(
-                "WINN E/D Consumer hiện đang bị khóa."
-            );
-        }
-
-    } catch (error) {
-        console.error("Access check error:", error);
-
-        // Không tiếp tục cho sử dụng khi không xác minh được quyền.
-        lockConsumer(
-            "Không thể xác minh quyền truy cập. Vui lòng tải lại trang."
-        );
-    }
-}
-
-setInterval(checkConsumerAccess, 5000);
